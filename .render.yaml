@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: wbms
+    env: docker
+    plan: free
+    branch: main
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    buildCommand: ""
+    startCommand: ""
