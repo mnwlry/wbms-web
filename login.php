@@ -32,6 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="assets/js/main.js" defer></script>
   <style>
     body {
       background: url('assets/img/bg.png') no-repeat right center;
@@ -92,9 +93,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
     <button type="submit" class="btn btn-login w-100">Login</button>
     <div class="mt-3 text-center">
-      <a href="signup.php" class="text-decoration-none text-primary">Create Account</a>
+      <a href="#" class="text-decoration-none text-primary" data-bs-toggle="modal" data-bs-target="#secretCodeModal">Create Account</a>
     </div>
   </form>
+</div>
+
+<!-- Secret Code Modal -->
+<div class="modal fade" id="secretCodeModal" tabindex="-1" aria-labelledby="secretCodeModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="secretCodeModalLabel">Enter Secret Code</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <input type="password" class="form-control" id="secretCodeInput" placeholder="Secret Code">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="validateSecretCode()">Continue</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <?php if (isset($_SESSION['error'])): ?>
@@ -138,6 +158,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       new bootstrap.Modal(errorModal).show();
     }
   });
+
+  function validateSecretCode() {
+    const code = document.getElementById("secretCodeInput").value;
+    const correctCode = "escwaterworks"; // match your secret code
+    if (code === correctCode) {
+      window.location.href = "signup.php";
+    } else {
+      alert("Incorrect secret code.");
+    }
+  }
 </script>
 </body>
 </html>

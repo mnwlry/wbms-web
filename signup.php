@@ -58,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <button type="submit" class="btn btn-success w-100">Sign Up</button>
         </form>
         <hr>
-        <a href="index.php" class="btn btn-link w-100">Back to Login</a>
+        <a href="login.php" class="btn btn-link w-100">Back to Login</a>
     </div>
 </body>
 </html>
